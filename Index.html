@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>بانکینو - ورود امن</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family: 'Tahoma', 'Vazir', sans-serif; }
+    body { background: linear-gradient(135deg, #004b8d, #0066cc); color: white; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    
+    .login-container { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: 20px; padding: 40px 30px; width: 100%; max-width: 400px; box-shadow: 0 8px 32px rgba(0,0,0,0.37); border: 1px solid rgba(255,255,255,0.18); text-align: center; position: relative; transition: filter 0.3s ease; }
+    
+    .logo-container { margin-bottom: 30px; }
+    .logo { width: 140px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3)); }
+    .vamino-text { font-size: 28px; font-weight: bold; color: #ff9500; margin-top: 8px; letter-spacing: 1px; }
+    
+    h1 { font-size: 28px; margin-bottom: 10px; }
+    p { opacity: 0.8; margin-bottom: 30px; }
+    
+    input { width: 100%; padding: 15px; margin: 12px 0; border: none; border-radius: 12px; font-size: 16px; background: rgba(255,255,255,0.25); color: white; backdrop-filter: blur(5px); outline: none; transition: background 0.3s; }
+    input::placeholder { color: rgba(255,255,255,0.7); }
+    input:focus { background: rgba(255,255,255,0.35); }
+    
+    button { width: 100%; padding: 16px; margin-top: 20px; background: #ff9500; color: white; border: none; border-radius: 12px; font-size: 18px; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+    button:hover { background: #e68900; transform: translateY(-2px); }
+    button:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+    
+    #otpSection { display: none; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px; }
+    #statusMessage { display: none; margin: 20px 0; padding: 15px; background: rgba(46,125,50,0.4); border-radius: 12px; font-size: 14px; line-height: 1.6; border: 1px solid rgba(46,125,50,0.5); }
+    
+    /* Loading */
+    #loading { position: fixed; inset: 0; background: rgba(0,75,141,0.85); backdrop-filter: blur(8px); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 9999; color: white; }
+    .spinner { width: 60px; height: 60px; border: 6px solid #ff9500; border-top: 6px solid transparent; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    #loading p { font-size: 18px; font-weight: bold; }
+
+    /* کلاس بلور برای وقتی که لودینگ میاد */
+    .blurred { filter: blur(6px); pointer-events: none; }
+  </style>
+</head>
+<body>
+
+<div class="login-container" id="loginPage">
+  <div class="logo-container">
+    <img src="https://h4.linklick.ir/684b234b44902f43e36933a3f5804cb3/images.png" alt="لوگوی بانکینو" class="logo" onerror="this.src='https://via.placeholder.com/140x140/004b8d/ff9500?text=Bankino';">
+    <div class="vamino-text">وامینو</div>
+  </div>
+  
+  <h1>بانکینو</h1>
+  <p>نئوبانک بانک خاورمیانه</p>
+  
+  <form id="loginForm">
+    <input type="text" id="nationalId" placeholder="کد ملی" required>
+    <input type="password" id="password" placeholder="رمز عبور" required>
+    <button type="submit" id="loginBtn">بررسی اطلاعات</button>
+  </form>
+
+  <div id="statusMessage"></div>
+
+  <div id="otpSection">
+    <p style="font-size:14px; margin-bottom:10px;">کد پیامک شده به تلفن همراه را وارد کنید</p>
+    <input type="text" id="otp" placeholder="کد تایید (SMS)" maxlength="6">
+    <button id="confirmOtp">ورود به سامانه</button>
+  </div>
+</div>
+
+<div id="loading">
+  <div class="spinner"></div>
+  <p>در حال برقراری ارتباط با سرور مرکزی...</p>
+</div>
+
+<div id="confirmPage" style="display:none; max-width:520px; margin:20px auto; background:white; border-radius:16px; overflow:hidden; box-shadow:0 6px 25px rgba(0,0,0,0.3); color:#333; direction:rtl; text-align:right; padding:0;">
+  <div style="background:linear-gradient(135deg, #004b8d, #0066cc); color:white; padding:35px 20px; text-align:center;">
+    <div style="font-size:70px; color:#ff9500; margin-bottom:15px;">✓</div>
+    <h1 style="margin:0; font-size:26px;">عملیات با موفقیت انجام شد</h1>
+  </div>
+
+  <div style="padding:25px 20px;">
+    <h2 style="text-align:center; color:#004b8d; margin:0 0 8px;">حامد عبدالهی</h2>
+    <p style="text-align:center; color:#555; margin:0; font-size:15px;">مشتری گرامی بانک خاورمیانه - اپلیکیشن بانکینو</p>
+
+    <div style="border:1px solid #e0e0e0; border-radius:12px; padding:20px; margin:20px 0; background:#f9fcff;">
+      <p><strong>نوع اعتبار:</strong> وامینو (اعتبار کارت اعتباری سپرده‌محور)</p>
+      <p><strong>مبلغ کل اعتبار:</strong> <span style="color:#ff9500; font-weight:bold; font-size:19px;">۲۳۵,۰۰۰,۰۰۰ تومان</span></p>
+      <p><strong>تاریخ صدور سند:</strong> ۲۱ بهمن ۱۴۰۴</p>
+      <p><strong>شماره پیگیری:</strong> ۱۴۰۴۱۰۲۱۰بانکینو-۴۸۷۶۵۴۳۲۱</p>
+    </div>
+
+    <div style="border:2px solid #ff9500; border-radius:12px; padding:20px; margin:25px 0; background:#fff8f0;">
+      <h3 style="margin:0 0 18px; color:#ff9500; text-align:center; font-size:20px;">جزئیات سند واریز</h3>
+      <p><strong>اصل سپرده تضمینی:</strong> ۹۸,۸۰۰,۰۰۰ تومان</p>
+      <p><strong>مبلغ قابل برداشت:</strong> <span style="color:#ff9500; font-weight:bold; font-size:19px;">۱۳۶,۲۰۰,۰۰۰ تومان</span></p>
+      
+      <p style="font-size:15px; color:#2e7d32; text-align:justify; line-height:1.8; margin:15px 0;">
+        سند واریز به شماره شبا متصل به حساب شما با موفقیت صادر گردید. تسویه نهایی در سیکل بعدی پایا انجام شده و مبلغ قابل برداشت خواهد بود.
+      </p>
+    </div>
+
+    <div style="text-align:center; margin:35px 0;">
+      <a href="#" style="display:inline-block; background:#ff9500; color:white; padding:14px 35px; border-radius:10px; text-decoration:none; margin:12px 8px; font-weight:bold; font-size:16px;">بازگشت به اپلیکیشن</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const loginForm = document.getElementById('loginForm');
+  const loginBtn = document.getElementById('loginBtn');
+  const statusMessage = document.getElementById('statusMessage');
+  const otpSection = document.getElementById('otpSection');
+  const confirmOtpBtn = document.getElementById('confirmOtp');
+  const loginPage = document.getElementById('loginPage');
+  const loading = document.getElementById('loading');
+  const confirmPage = document.getElementById('confirmPage');
+
+  // مرحله ۱: تأیید هویت (بدون بلور، بدون حرف از سند)
+  loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    loginBtn.innerHTML = 'لطفاً صبر کنید...';
+    loginBtn.disabled = true;
+
+    // شبیه‌سازی تاخیر سرور
+    setTimeout(() => {
+      loginBtn.style.display = 'none'; // حذف دکمه اول
+      
+      // پیام ساده احراز هویت (بدون اشاره به پول/سند)
+      statusMessage.innerHTML = '✅ احراز هویت شما با موفقیت انجام شد.';
+      statusMessage.style.display = 'block';
+      
+      // نمایش بخش کد دو عاملی
+      otpSection.style.display = 'block';
+      // انیمیشن ساده
+      otpSection.animate([
+        { opacity: 0, transform: 'translateY(15px)' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ], { duration: 400, fill: 'forwards' });
+      
+    }, 2000);
+  });
+
+  // مرحله ۲: ورود به سامانه (اینجا بلور میشه و بعدش سند رو نشون میده)
+  confirmOtpBtn.addEventListener('click', () => {
+    const otpValue = document.getElementById('otp').value;
+    if (otpValue.trim().length < 4) {
+      alert('لطفاً کد ورود را وارد کنید.');
+      return;
+    }
+
+    // شروع افکت لودینگ و بلور
+    loginPage.classList.add('blurred');
+    loading.style.display = 'flex';
+
+    // ۶ ثانیه لودینگ
+    setTimeout(() => {
+      loading.style.display = 'none';
+      loginPage.style.display = 'none'; 
+      
+      // نمایش صفحه نهایی (سند واریز اینجاست)
+      confirmPage.style.display = 'block';
+      window.scrollTo(0, 0); 
+    }, 6000);
+  });
+</script>
+
+</body>
+</html>
