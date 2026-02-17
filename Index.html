@@ -3,87 +3,207 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>به‌روزرسانی وضعیت پرداخت قبض - حامد عبدالهی</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>به‌روزرسانی وضعیت پرداخت قبض - بانک خاورمیانه</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f5f5f5;
+            font-family: 'IRANSans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
             margin: 0;
             padding: 20px;
-            color: #333;
-            line-height: 1.6;
+            color: #2c3e50;
+            line-height: 1.8;
+            min-height: 100vh;
         }
+
         .container {
-            max-width: 650px;
+            max-width: 700px;
             margin: 30px auto;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
             overflow: hidden;
+            border: 1px solid #e8ecf1;
         }
+
         .header {
-            background: #004b8d;
-            color: white;
-            padding: 20px;
+            background: linear-gradient(135deg, #003d7a 0%, #004b8d 100%);
+            color: #ffffff;
+            padding: 28px 25px;
             text-align: center;
-            font-size: 1.3rem;
-            font-weight: bold;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            box-shadow: 0 2px 8px rgba(0, 75, 141, 0.2);
         }
+
         .content {
-            padding: 25px 30px;
+            padding: 35px 35px;
         }
-        .pending-box {
-            background-color: #fff3cd;
-            border: 2px solid #ffeeba;
+
+        .date-time {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e8f4ff 100%);
+            padding: 15px 20px;
             border-radius: 10px;
-            padding: 20px;
-            margin: 20px 0;
-            color: #856404;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 600;
+            color: #003d7a;
+            border-right: 4px solid #004b8d;
+            font-size: 0.95rem;
         }
-        .pending-box h2 {
+
+        .greeting {
+            margin-bottom: 25px;
+            font-size: 1rem;
+            color: #2c3e50;
+        }
+
+        .greeting strong {
+            color: #003d7a;
+            font-weight: 700;
+        }
+
+        .status-box {
+            background: linear-gradient(135deg, #fff9e6 0%, #fffaf0 100%);
+            border-right: 5px solid #f39c12;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            color: #7d6608;
+        }
+
+        .status-box h2 {
             margin-top: 0;
-            color: #664d03;
+            margin-bottom: 15px;
+            color: #8b7506;
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-box h2::before {
+            content: "⏱";
             font-size: 1.4rem;
         }
-        .highlight {
-            font-weight: bold;
-            color: #006400;
-            font-size: 1.25rem;
-        }
-        .amount {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #27ae60;
-            background: #ecf0f1;
-            padding: 8px 15px;
-            border-radius: 8px;
-            display: inline-block;
-            margin: 10px 0;
-        }
-        .info-box {
-            background: #e9f7ff;
-            border: 1px solid #b3e0ff;
-            border-radius: 8px;
-            padding: 15px;
-            margin: 25px 0;
-            text-align: center;
-            font-weight: bold;
-        }
-        .footer-note {
+
+        .status-box p {
+            margin: 12px 0;
+            line-height: 1.8;
             font-size: 0.95rem;
-            color: #555;
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
-            text-align: center;
         }
-        .date-time {
-            background: #f1f8ff;
-            padding: 10px;
-            border-radius: 6px;
-            margin: 15px 0;
+
+        .amount-box {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #27ae60;
+            background: #ecf9f0;
+            padding: 12px 18px;
+            border-radius: 10px;
+            display: inline-block;
+            margin: 12px 0;
+            border: 2px solid #27ae60;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #e8f8ff 0%, #e0f7ff 100%);
+            border-right: 5px solid #3498db;
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin: 30px 0;
             text-align: center;
-            font-weight: bold;
+            font-weight: 600;
+            color: #0055a4;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .info-box strong {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .note-success {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: #ecf9f0;
+            border-radius: 10px;
+            color: #27ae60;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border-left: 5px solid #27ae60;
+        }
+
+        .footer-note {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 2px solid #e8ecf1;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .footer-note strong {
+            color: #003d7a;
+            font-weight: 700;
+        }
+
+        .footer-note p {
+            margin: 8px 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .container {
+                margin: 15px 10px;
+                border-radius: 12px;
+            }
+
+            .content {
+                padding: 25px 20px;
+            }
+
+            .header {
+                font-size: 1.2rem;
+                padding: 20px 15px;
+            }
+
+            .amount-box {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                margin: 0;
+            }
+
+            .header {
+                background: #003d7a;
+                color: black;
+            }
         }
     </style>
 </head>
@@ -91,38 +211,55 @@
 
 <div class="container">
     <div class="header">
-        به‌روزرسانی وضعیت پرداخت قبض قرارداد
+        ✓ به‌روزرسانی وضعیت پرداخت قبض
     </div>
     
     <div class="content">
         <div class="date-time">
-            امروز به تاریخ ۱۴۰۴/۱۱/۲۵ ساعت ۲۰:۱۵:۴۵
+            📅 تاریخ: ۱۴۰۴/۱۱/۲۵ | ⏰ زمان: ۲۰:۱۵:۴۵
         </div>
         
-        <p>جناب آقای <strong>حامد عبدالهی</strong></p>
+        <div class="greeting">
+            جناب آقای <strong>حامد عبدالهی</strong>
+        </div>
         
-        <div class="pending-box">
-            <h2>پرداخت قبض ثبت شد - در حال بررسی</h2>
+        <div class="status-box">
+            <h2>وضعیت پرداخت: در حال تأیید</h2>
             
-            <p>قبض قرارداد به مبلغ <span class="amount">۱,۷۶۸,۰۰۰ تومان</span> (یک میلیون و هفتصد و شصت و هشت هزار تومان) با موفقیت پرداخت گردید.</p>
+            <p>
+                قبض قرارداد مربوطه به مبلغ <span class="amount-box">۱,۷۶۸,۰۰۰ تومان</span> 
+                <br>
+                (یک میلیون و هفتصد و شصت و هشت هزار تومان)
+                <br>
+                <strong>با موفقیت ثبت و دریافت شده است.</strong>
+            </p>
             
-            <p class="highlight">پرداخت در حال بررسی و تأیید توسط سیستم می‌باشد.</p>
+            <p style="margin-top: 15px; font-weight: 700; color: #6b5a04;">
+                ⏳ پرداخت شما در حال بررسی و تأیید توسط سیستم خودکار بانک می‌باشد.
+            </p>
             
-            <p>پس از تأیید نهایی (معمولاً ظرف چند دقیقه تا حداکثر ۱ ساعت)، واریز مبلغ اصلی (اصل سپرده + تسهیلات) به مبلغ <span class="amount">۲۳۵,۰۰۰,۰۰۰ تومان</span> به سپرده متصل به کارت بانک خاورمیانه شما انجام خواهد شد.</p>
+            <p style="margin-top: 12px; font-size: 0.9rem;">
+                پس از تأیید نهایی (معمولاً ظرف ۵ تا ۶۰ دقیقه)، مبلغ به‌طور کامل به حساب شما واریز خواهد شد. 
+                در آن زمان، اطلاع‌رسانی تفصیلی و رسید تراکنش برای شما ارسال می‌گردد.
+            </p>
         </div>
 
         <div class="info-box">
-            لطفاً کمی صبر کنید و صفحه را بروزرسانی نمایید.<br>
-            پس از تأیید، پیامک یا اعلان واریز برای شما ارسال می‌گردد.
+            <strong>⏱ لطفاً تا دریافت تأیید نهایی صبر کنید</strong>
+            <p>صفحه را در چند دقیقه دیگر به‌روزرسانی کنید.</p>
+            <p>پس از تأیید، پیامک و ایمیل تأیید برای شما ارسال خواهد شد.</p>
         </div>
 
-        <p style="text-align:center; margin-top:30px; color:#006600; font-weight:bold;">
-            از صبر و شکیبایی شما متشکریم.
-        </p>
+        <div class="note-success">
+            ✓ از اعتماد و صبر و شکیبایی شما سپاسگزاریم
+        </div>
 
         <div class="footer-note">
-            بانک خاورمیانه – سامانه امینو<br>
-            این پیام صرفاً اطلاع‌رسانی است و نیازی به پاسخ ندارد.
+            <p><strong>🏛 بانک خاورمیانه</strong></p>
+            <p>سامانه امینو (سامانه مدیریت تسهیلات و سپرده)</p>
+            <p style="font-size: 0.8rem; margin-top: 12px; color: #999;">
+                این پیام صرفاً اطلاع‌رسانی خودکار است و نیازی به پاسخ ندارد.
+            </p>
         </div>
     </div>
 </div>
